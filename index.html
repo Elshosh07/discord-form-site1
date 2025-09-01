@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INF l Esports Clan</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: linear-gradient(to right, #001f3f, #004080);
+      color: white;
+      text-align: center;
+    }
+    header {
+      padding: 30px;
+      background: #00264d;
+      box-shadow: 0 0 15px black;
+    }
+    header h1 {
+      font-size: 40px;
+      margin: 0;
+      color: #00aaff;
+    }
+    section {
+      padding: 40px 20px;
+    }
+    h2 {
+      color: #00c3ff;
+      margin-bottom: 20px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    ul li {
+      background: rgba(0, 0, 0, 0.4);
+      margin: 10px auto;
+      padding: 15px;
+      border-radius: 10px;
+      max-width: 600px;
+      font-size: 18px;
+    }
+    form {
+      max-width: 600px;
+      margin: auto;
+      text-align: left;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: bold;
+      color: #00c3ff;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: #5865f2;
+      color: white;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #3b4bd6;
+    }
+    .discord-btn {
+      display: inline-block;
+      padding: 15px 30px;
+      margin-top: 20px;
+      background: #5865f2;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 20px;
+      transition: 0.3s;
+    }
+    .discord-btn:hover {
+      background: #3b4bd6;
+    }
+    footer {
+      background: #001933;
+      padding: 20px;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>INF l Esports Clan 🎮🔥</h1>
+    <p>أقوى كلان ببجي – احتراف، بطولات، تنظيم</p>
+  </header>
+
+  <section>
+    <h2>👑 الأونرز</h2>
+    <ul>
+      <li>INF l Dark</li>
+      <li>INF l Wel3a</li>
+      <li>INF l ZA3EM</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>📌 قوانين الكلان</h2>
+    <ul>
+      <li>الإلتزام بالاحترام بين جميع الأعضاء.</li>
+      <li>ممنوع الغياب لفترة طويلة بدون عذر.</li>
+      <li>ممنوع السب أو الشتم داخل الكلان أو السيرفر.</li>
+      <li>الجدية أثناء المباريات والبطولات.</li>
+      <li>أي خرق للقوانين يعرضك للطرد.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>📝 تقديم طلب انضمام</h2>
+    <form id="applyForm">
+      <label>يوزر الديسكورد</label>
+      <input type="text" name="discordUser" required>
+
+      <label>اسمك الحقيقي</label>
+      <input type="text" name="realName" required>
+
+      <label>اسمك داخل اللعبة</label>
+      <input type="text" name="gameName" required>
+
+      <label>محاكي ولا موبايل</label>
+      <select name="platform" required>
+        <option value="موبايل">موبايل</option>
+        <option value="محاكي">محاكي</option>
+      </select>
+
+      <label>الفريمات (FPS)</label>
+      <input type="number" name="fps" required>
+
+      <label>العمر</label>
+      <input type="number" name="age" required>
+
+      <label>مركزك في الاسكرمات</label>
+      <input type="text" name="position" required>
+
+      <button type="submit">إرسال الطلب</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>🔗 انضم إلينا</h2>
+    <a class="discord-btn" href="https://discord.gg/4Sxrrsv5b4" target="_blank">
+      انضم لسيرفر الديسكورد
+    </a>
+  </section>
+
+  <footer>
+    &copy; 2025 INF l Esports Clan – جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    document.getElementById("applyForm").addEventListener("submit", async function(e){
+      e.preventDefault();
+      
+      const formData = new FormData(e.target);
+      const data = {
+        content: "📥 طلب انضمام جديد:",
+        embeds: [{
+          title: "تقديم لاعب جديد",
+          color: 5814783,
+          fields: [
+            { name: "يوزر الديسكورد", value: formData.get("discordUser"), inline: true },
+            { name: "الاسم الحقيقي", value: formData.get("realName"), inline: true },
+            { name: "اسم اللعبة", value: formData.get("gameName"), inline: true },
+            { name: "المنصة", value: formData.get("platform"), inline: true },
+            { name: "الفريمات", value: formData.get("fps"), inline: true },
+            { name: "العمر", value: formData.get("age"), inline: true },
+            { name: "المركز في الاسكرمات", value: formData.get("position"), inline: true }
+          ]
+        }]
+      };
+
+      await fetch("https://discord.com/api/webhooks/1412141647730446398/RHwgzf_20VeuFxuaBSknz_BWOHNkRnF_67y5AVXOjgqjWasRw1j1LwrwaiMFdA-KeKeG", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      alert("✅ تم إرسال طلبك بنجاح! سنتواصل معك على الديسكورد.");
+      e.target.reset();
+    });
+  </script>
+
+</body>
+</html>
